@@ -39,13 +39,17 @@
   }).addTo(map);
 
     const places = [
-    { name: 'Las Vegas, Nevada', lat: 36.17, lng: -115.14 },
-    { name: 'Honolulu, Hawaii', lat: 21.31, lng: -157.86 },
-    { name: 'Kissimmee, Florida', lat: 28.34, lng: -81.46 }
+    { name: 'Las Vegas, Nevada', lat: 36.17, lng: -115.14, photo: 'photos/lasvegas1.jpeg' },
+    { name: 'Honolulu, Hawaii', lat: 21.31, lng: -157.86, photo: 'photos/honolulu1.jpeg' },
+    { name: 'Kissimmee, Florida', lat: 28.34, lng: -81.46, photo: 'photos/orlando1.jpeg' }
   ];
 
   for (const place of places) {
-    L.marker([place.lat, place.lng]).addTo(map).bindPopup(place.name);
+       let popup = `<b>${place.name}</b>`;
+    if (place.photo) {
+      popup += `<br><img src="${place.photo}" alt="${place.name}" width="200">`;
+    }
+    L.marker([place.lat, place.lng]).addTo(map).bindPopup(popup);
   }
     map.fitBounds(places.map(p => [p.lat, p.lng]), { padding: [40, 40] });
 </script>
