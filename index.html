@@ -38,8 +38,15 @@
     attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
-  L.marker([36.17, -115.14]).addTo(map).bindPopup('Las Vegas');
-  L.marker([21.31, -157.86]).addTo(map).bindPopup('Honolulu');
+    const places = [
+    { name: 'Las Vegas, Nevada', lat: 36.17, lng: -115.14 },
+    { name: 'Honolulu, Hawaii', lat: 21.31, lng: -157.86 },
+    { name: 'Kissimmee, Florida', lat: 28.34, lng: -81.46 }
+  ];
+
+  for (const place of places) {
+    L.marker([place.lat, place.lng]).addTo(map).bindPopup(place.name);
+  }
 </script>
     </body>
   </html>
