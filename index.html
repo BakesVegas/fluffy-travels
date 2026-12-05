@@ -47,6 +47,7 @@
   for (const place of places) {
     L.marker([place.lat, place.lng]).addTo(map).bindPopup(place.name);
   }
+    map.fitBounds(places.map(p => [p.lat, p.lng]), { padding: [40, 40] });
 </script>
     </body>
   </html>
