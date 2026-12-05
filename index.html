@@ -2,6 +2,7 @@
   <html>
     <head>
       <title>Fluffy Bunny and Mister Moose's Travels</title>
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
       <style>
         body {
           background-color: #fdf6ec;
@@ -14,11 +15,31 @@
         p {
           font-size: 20px;
         }
+        #map {
+          height: 500px;
+          width: 90%;
+          margin: 20px auto;
+          border-radius: 12px;
+        }
       </style>
     </head>
     <body>
       <h1>Where Fluffy Bunny & Mister Moose Have Been</h1>
       <p>Our first stop: Las Vegas, Nevada!</p>
       <p>Next stop: Honolulu!</p>
+      <div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const map = L.map('map').setView([30, -130], 3);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  L.marker([36.17, -115.14]).addTo(map).bindPopup('Las Vegas');
+  L.marker([21.31, -157.86]).addTo(map).bindPopup('Honolulu');
+</script>
     </body>
   </html>
