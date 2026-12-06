@@ -19,7 +19,7 @@
       for (const file of picker.files) {
         const gps = await exifr.gps(file);
         if (gps) {
-          output.textContent += `${file.name}: ${gps.latitude.toFixed(2)}, ${gps.longitude.toFixed(2)}\n`;
+          output.textContent += `{ name: "", lat: ${gps.latitude.toFixed(2)}, lng: ${gps.longitude.toFixed(2)}, photo: "photos/${file.name}" },\n`;;
         } else {
           output.textContent += `${file.name}: no location\n`;
         }
