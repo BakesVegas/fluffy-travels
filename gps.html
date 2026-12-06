@@ -21,7 +21,16 @@
         if (gps) {
           output.textContent += `{ name: "", lat: ${gps.latitude.toFixed(2)}, lng: ${gps.longitude.toFixed(2)}, photo: "photos/${file.name}" },\n`;;
         } else {
-          output.textContent += `${file.name}: no location\n`;
+          const city = prompt(`Where was ${file.name} taken?`);
+if (city) {
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(city)}`);
+  const results = await response.json();
+  if (results.length > 0) {
+    output.textContent += `{ name: "${city}", lat: ${Number(results[0].lat).toFixed(2)}, lng: ${Number(results[0].lon).toFixed(2)}, photo: "photos/${file.name}" },\n`;
+  } else {
+    output.textContent += `${file.name}: couldn't find "${city}"\n`;
+  }
+}
         }
       }
     });
