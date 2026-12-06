@@ -26,6 +26,14 @@
         .leaflet-popup-content img {
   border-radius: 8px;
 }
+        .gallery {
+  max-height: 300px;
+  overflow-y: auto;
+}
+        .gallery img {
+  display: block;
+  margin-top: 6px;
+}
 @media (max-width: 600px) {
   h1 { font-size: 24px; }
   #map { height: 400px; width: 95%; }
@@ -151,13 +159,24 @@ footer {
 { name: "Miyazaki, Japan", lat: 32.10, lng: 131.29, photo: "photos/IMG_8152.jpeg" },
   ];
 
-  for (const place of places) {
-       let popup = `<b>${place.name}</b>`;
-    if (place.photo) {
-      popup += `<br><img src="${place.photo}" alt="${place.name}" width="200">`;
-    }
-    L.marker([place.lat, place.lng]).addTo(map).bindPopup(popup);
+  const groups = {};
+for (const place of places) {
+  if (!groups[place.name]) {
+    groups[place.name] = { name: place.name, lat: place.lat, lng: place.lng, photos: [] };
   }
+  if (place.photo) {
+    groups[place.name].photos.push(place.photo);
+  }
+}
+
+for (const group of Object.values(groups)) {
+  let popup = `<b>${group.name}</b> (${group.photos.length} photos)<div class="gallery">`;
+  for (const photo of group.photos) {
+    popup += `<img src="${photo}" alt="${group.name}" width="200">`;
+  }
+  popup += `</div>`;
+  L.marker([group.lat, group.lng]).addTo(map).bindPopup(popup);
+}
     map.fitBounds(places.map(p => [p.lat, p.lng]), { padding: [40, 40] });
 </script>
       <footer>Made with love by Fluffy Bunny & Mister Moose's humans</footer>
