@@ -45,6 +45,15 @@ h1 {
   display: block;
   margin-top: 6px;
 }
+        .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+  vertical-align: middle;
+  margin: 0 10px;
+}
 @media (max-width: 600px) {
   h1 { font-size: 24px; }
   #map { height: 400px; width: 95%; }
@@ -57,7 +66,11 @@ footer {
     </head>
     <body>
       <header>
-  <h1>🐰 Fluffy Bunny & Mister Moose's Travels 🫎</h1>
+  <h1>
+  <img src="photos/fluffyv2.jpeg" class="avatar" alt="Fluffy Bunny">
+  Fluffy Bunny & Mister Moose's Travels
+  <img src="photos/moosev2.jpeg" class="avatar" alt="Mister Moose">
+</h1>
   <p>Click a pin to see where they have been!</p>
 </header>
       <div id="map"></div>
