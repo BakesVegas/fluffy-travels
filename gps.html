@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Photo Location Helper</title>
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+</head>
+<body>
+  <h1>Photo Location Helper</h1>
+  <input type="file" id="picker" multiple accept="image/*">
+  <pre id="output"></pre>
+
+  <script>
+    const picker = document.getElementById('picker');
+    const output = document.getElementById('output');
+
+    picker.addEventListener('change', async () => {
+      output.textContent = '';
+      for (const file of picker.files) {
+        const gps = await exifr.gps(file);
+        if (gps) {
+          output.textContent += `${file.name}: ${gps.latitude.toFixed(2)}, ${gps.longitude.toFixed(2)}\n`;
+        } else {
+          output.textContent += `${file.name}: no location\n`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
