@@ -6,34 +6,60 @@
   <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
 </head>
 <body>
-  <h1>Photo Location Helper</h1>
-  <input type="file" id="picker" multiple accept="image/*">
-  <pre id="output"></pre>
+<h1>Photo Location Helper</h1>
+<input type="file" id="picker" multiple accept="image/*">
+<div id="list"></div>
+<h2>Copy these into places:</h2>
+<pre id="output"></pre>
 
-  <script>
-    const picker = document.getElementById('picker');
-    const output = document.getElementById('output');
+<style>
+  .photo { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  .photo img { width: 150px; border-radius: 8px; }
+</style>
 
-    picker.addEventListener('change', async () => {
-      output.textContent = '';
-      for (const file of picker.files) {
-        const gps = await exifr.gps(file);
-        if (gps) {
-          output.textContent += `{ name: "", lat: ${gps.latitude.toFixed(2)}, lng: ${gps.longitude.toFixed(2)}, photo: "photos/${file.name}" },\n`;;
-        } else {
-          const city = prompt(`Where was ${file.name} taken?`);
-if (city) {
-  const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(city)}`);
-  const results = await response.json();
-  if (results.length > 0) {
-    output.textContent += `{ name: "${city}", lat: ${Number(results[0].lat).toFixed(2)}, lng: ${Number(results[0].lon).toFixed(2)}, photo: "photos/${file.name}" },\n`;
-  } else {
-    output.textContent += `${file.name}: couldn't find "${city}"\n`;
+<script>
+  const picker = document.getElementById('picker');
+  const list = document.getElementById('list');
+  const output = document.getElementById('output');
+
+  function addLine(name, lat, lng, fileName) {
+    output.textContent += `{ name: "${name}", lat: ${lat.toFixed(2)}, lng: ${lng.toFixed(2)}, photo: "photos/${fileName}" },\n`;
   }
-}
-        }
+
+  picker.addEventListener('change', async () => {
+    list.innerHTML = '';
+    output.textContent = '';
+    for (const file of picker.files) {
+      const row = document.createElement('div');
+      row.className = 'photo';
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      row.appendChild(img);
+      list.appendChild(row);
+
+      const gps = await exifr.gps(file);
+      if (gps) {
+        row.append(`${file.name}: location found ✓`);
+        addLine('', gps.latitude, gps.longitude, file.name);
+      } else {
+        const box = document.createElement('input');
+        box.placeholder = 'Where was this taken?';
+        const button = document.createElement('button');
+        button.textContent = 'Look up';
+        button.addEventListener('click', async () => {
+          const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(box.value)}`);
+          const results = await response.json();
+          if (results.length > 0) {
+            addLine(box.value, Number(results[0].lat), Number(results[0].lon), file.name);
+            button.textContent = 'Added ✓';
+          } else {
+            button.textContent = 'Not found, try again';
+          }
+        });
+        row.append(file.name, box, button);
       }
-    });
-  </script>
+    }
+  });
+</script>
 </body>
 </html>
